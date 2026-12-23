@@ -5,6 +5,28 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Pambayun A. A — Portofolio</title>
   <style>
+    .sosmed-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.sosmed-link {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+  transition: transform 0.2s ease;
+}
+
+.sosmed-link:hover {
+  transform: translateY(-2px);
+}
+
+@media (max-width: 600px) {
+  .sosmed-grid {
+    grid-template-columns: 1fr;
+  }
+}
     * {
       box-sizing: border-box;
       margin: 0;
@@ -532,16 +554,22 @@
             dubaiciwikukii dan masi banya sebagainyaa.
           </p>
         </div>
-        <div class="mini-grid">
-          <div class="stat-box">
-            <strong class="serif gold">RPL</strong>
-            <span>Jurusan Utama</span>
-          </div>
-          <div class="stat-box">
-            <strong class="serif gold">100%</strong>
-            <span>Semangat Belajar</span>
-          </div>
-        </div>
+        <div class="sosmed-grid">
+  <a href="https://tiktok.com" target="_blank" rel="noopener noreferrer" class="sosmed-card">
+    <strong>TikTok</strong>
+    <span>@ayuunn_yunn</span>
+  </a>
+
+  <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="sosmed-card">
+    <strong>Instagram</strong>
+    <span>@ayunnmm_</span>
+  </a>
+
+  <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" class="sosmed-card">
+    <strong>YouTube</strong>
+    <span>@ayunn_ayn</span>
+  </a>
+</div>
       </div>
     </section>
 
