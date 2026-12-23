@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pambayun A. A — Portofolio</title>
+  <script src="https://tailwindcss.com"></script>
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #06110e;
+    }
+    .font-serif-lux {
+      font-family: 'Playfair Display', serif;
+    }
+    .gold-text {
+      background: linear-gradient(135deg, #f9e7b2 0%, #d4af37 45%, #f5d77f 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .glass-card {
+      background: linear-gradient(160deg, rgba(16, 44, 36, 0.72) 0%, rgba(7, 21, 17, 0.85) 100%);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(212, 175, 55, 0.24);
+    }
+    .glass-card:hover {
+      border-color: rgba(245, 215, 127, 0.55);
+      box-shadow: 0 20px 50px -18px rgba(212, 175, 55, 0.25);
+    }
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(1deg); }
+      50% { transform: translateY(-8px) rotate(0deg); }
+    }
+    .float-card {
+      animation: floatSlow 5.5s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body class="text-[#f4efe1] min-h-screen overflow-x-hidden relative">
+
+  <!-- Cahaya latar mewah -->
+  <div class="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
+    <div class="absolute -top-32 -left-24 w-96 h-96 rounded-full bg-emerald-600/20 blur-[120px]"></div>
+    <div class="absolute top-1/3 -right-28 w-[28rem] h-[28rem] rounded-full bg-amber-400/15 blur-[130px]"></div>
+    <div class="absolute bottom-0 left-1/3 w-96 h-96 rounded-full bg-teal-500/15 blur-[120px]"></div>
+  </div>
+
+  <!-- Navbar mengambang -->
+  <header class="sticky top-4 z-40 px-4">
+    <nav class="max-w-5xl mx-auto glass-card rounded-full px-6 py-3 flex items-center justify-between shadow-2xl">
+      <a href="#beranda" class="font-serif-lux text-lg font-bold tracking-wide gold-text">
+        Ayun.
+      </a>
+      <div class="hidden sm:flex items-center gap-6 text-sm text-[#e7dec6]/85">
+        <a href="#tentang" class="hover:text-[#f5d77f] transition">Tentang</a>
+        <a href="#keahlian" class="hover:text-[#f5d77f] transition">Keahlian</a>
+        <a href="#karya" class="hover:text-[#f5d77f] transition">Karya</a>
+        <a href="#kontak" class="hover:text-[#f5d77f] transition">Kontak</a>
+      </div>
+      <a href="#kontak" class="text-xs font-bold uppercase tracking-wider px-4 py-2 rounded-full bg-gradient-to-r from-[#d4af37] to-[#f3d478] text-[#071511] hover:brightness-110 transition">
+        Sapa Aku
+      </a>
+    </nav>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-6">
+
+    <!-- Hero Section -->
+    <section id="beranda" class="py-16 md:py-24 grid md:grid-cols-12 gap-12 items-center">
+      <div class="md:col-span-7 space-y-6">
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-[#d4af37]/40 bg-[#0d261f]/80 text-xs font-semibold tracking-widest uppercase text-[#f3d478]">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          SMKN 1 Surabaya · RPL
+        </div>
+
+        <h1 class="font-serif-lux text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight">
+          Merancang Web yang <span class="italic gold-text">Elegan</span> &amp; Penuh Cerita.
+        </h1>
+
+        <p class="text-[#dfd7c3]/80 text-base sm:text-lg leading-relaxed max-w-xl">
+          Halo, aku <strong class="text-white">Pambayun A. A (Ayun)</strong>. Siswi Rekayasa Perangkat Lunak yang jatuh cinta pada kode rapi, desain berkarakter, dan serunya bereksperimen di dapur.
+        </p>
+
+        <div class="flex flex-wrap gap-3 pt-2">
+          <a href="#karya" class="px-6 py-3 rounded-full bg-gradient-to-r from-[#d4af37] via-[#e9c865] to-[#f5d77f] text-[#06110e] font-bold text-sm shadow-lg shadow-amber-500/20 hover:scale-[1.02] transition">
+            Jelajahi Karya
+          </a>
+          <a href="#tentang" class="px-6 py-3 rounded-full glass-card text-sm font-semibold text-[#f4efe1] hover:text-[#f5d77f] transition">
+            Kenal Lebih Dekat
+          </a>
+        </div>
+      </div>
+
+      <!-- Kartu Profil ID Mewah -->
+      <div class="md:col-span-5 flex justify-center">
+        <div class="float-card w-full max-w-[310px] glass-card rounded-[30px] p-5 shadow-2xl space-y-4">
+          <div class="flex items-center justify-between text-[11px] uppercase tracking-[0.2em] text-[#f3d478]/85">
+            <span>Member Pass</span>
+            <span>2026</span>
+          </div>
+
+          <div class="relative aspect-square rounded-2xl overflow-hidden border-2 border-[#d4af37]/60 bg-gradient-to-br from-emerald-900 via-[#0d2820] to-[#06110e] flex items-center justify-center">
+            <!-- Kalau nanti kamu unggah foto ayun.jpeg ke repo ini, ganti baris di bawah menjadi <img src="./ayun.jpeg" alt="Ayun" class="w-full h-full object-cover"> -->
+            <div class="text-center space-y-2 p-6">
+              <div class="w-20 h-20 mx-auto rounded-full border-2 border-[#f3d478] bg-[#12382c] flex items-center justify-center font-serif-lux text-3xl font-bold gold-text shadow-inner">
+                PA
+              </div>
+              <p class="text-xs text-[#dfd7c3]/75">Siap dipasang foto profil</p>
+            </div>
+            <span class="absolute bottom-3 right-3 px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-[#06110e]/85 text-[#f3d478] border border-[#d4af37]/50">
+              RPL
+            </span>
+          </div>
+
+          <div class="text-center space-y-1 pt-1">
+            <h2 class="font-serif-lux text-xl font-bold tracking-wide gold-text">PAMBAYUN A. A</h2>
+            <p class="text-xs tracking-widest uppercase text-[#dfd7c3]/70">SMKN 1 Surabaya</p>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2 pt-1 text-center text-xs">
+            <div class="rounded-xl bg-[#071612]/80 border border-[#d4af37]/20 py-2">
+              <p class="font-bold text-[#f3d478]">Ngoding</p>
+              <p class="text-[11px] text-[#dfd7c3]/65">Web &amp; UI</p>
+            </div>
+            <div class="rounded-xl bg-[#071612]/80 border border-[#d4af37]/20 py-2">
+              <p class="font-bold text-[#f3d478]">Memasak</p>
+              <p class="text-[11px] text-[#dfd7c3]/65">Eksplor Resep</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tentang -->
+    <section id="tentang" class="py-12">
+      <div class="glass-card rounded-3xl p-8 md:p-10 grid md:grid-cols-3 gap-8 items-center">
+        <div class="md:col-span-2 space-y-3">
+          <p class="text-xs uppercase tracking-[0.22em] text-[#f3d478] font-semibold">Tentang Aku</p>
+          <h2 class="font-serif-lux text-3xl font-bold">Perpaduan logika kode &amp; rasa seni</h2>
+          <p class="text-[#dfd7c3]/80 leading-relaxed">
+            Bagiku, membangun website itu mirip memasak menu spesial: butuh struktur bahan yang tepat, komposisi warna yang pas, dan sentuhan akhir yang bikin orang betah berlama-lama.
+          </p>
+        </div>
+        <div class="grid grid-cols-2 gap-3 text-center">
+          <div class="rounded-2xl bg-[#071612]/85 border border-[#d4af37]/25 p-4">
+            <p class="font-serif-lux text-3xl font-bold gold-text">RPL</p>
+            <p class="text-xs text-[#dfd7c3]/70 mt-1">Jurusan Utama</p>
+          </div>
+          <div class="rounded-2xl bg-[#071612]/85 border border-[#d4af37]/25 p-4">
+            <p class="font-serif-lux text-3xl font-bold gold-text">100%</p>
+            <p class="text-xs text-[#dfd7c3]/70 mt-1">Semangat Belajar</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Keahlian -->
+    <section id="keahlian" class="py-12 space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+        <div>
+          <p class="text-xs uppercase tracking-[0.22em] text-[#f3d478] font-semibold">Keahlian</p>
+          <h2 class="font-serif-lux text-3xl font-bold mt-1">Hal yang Sedang Kutekuni</h2>
+        </div>
+      </div>
+
+      <div class="grid sm:grid-cols-3 gap-5">
+        <div class="glass-card rounded-3xl p-6 space-y-4 transition duration-300 hover:-translate-y-1">
+          <div class="flex justify-between text-sm font-semibold">
+            <span>HTML &amp; Struktur Web</span>
+            <span class="text-[#f3d478]">85%</span>
+          </div>
+          <div class="h-2 rounded-full bg-[#06110e] overflow-hidden">
+            <div class="h-full w-[85%] rounded-full bg-gradient-to-r from-emerald-400 to-[#f3d478]"></div>
+          </div>
+          <p class="text-xs text-[#dfd7c3]/70 leading-relaxed">Menyusun kerangka halaman rapi, responsif, dan mudah dikembangkan.</p>
+        </div>
+
+        <div class="glass-card rounded-3xl p-6 space-y-4 transition duration-300 hover:-translate-y-1">
+          <div class="flex justify-between text-sm font-semibold">
+            <span>CSS &amp; Tailwind UI</span>
+            <span class="text-[#f3d478]">80%</span>
+          </div>
+          <div class="h-2 rounded-full bg-[#06110e] overflow-hidden">
+            <div class="h-full w-[80%] rounded-full bg-gradient-to-r from-emerald-400 to-[#f3d478]"></div>
+          </div>
+          <p class="text-xs text-[#dfd7c3]/70 leading-relaxed">Meracik palet warna, efek kaca, gradasi, dan animasi hover halus.</p>
+        </div>
+
+        <div class="glass-card rounded-3xl p-6 space-y-4 transition duration-300 hover:-translate-y-1">
+          <div class="flex justify-between text-sm font-semibold">
+            <span>JavaScript Dasar</span>
+            <span class="text-[#f3d478]">70%</span>
+          </div>
+          <div class="h-2 rounded-full bg-[#06110e] overflow-hidden">
+            <div class="h-full w-[70%] rounded-full bg-gradient-to-r from-emerald-400 to-[#f3d478]"></div>
+          </div>
+          <p class="text-xs text-[#dfd7c3]/70 leading-relaxed">Menambahkan interaksi tombol, pesan dinamis, dan pengalaman seru.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Karya Pilihan -->
+    <section id="karya" class="py-12 space-y-6">
+      <div>
+        <p class="text-xs uppercase tracking-[0.22em] text-[#f3d478] font-semibold">Galeri Karya</p>
+        <h2 class="font-serif-lux text-3xl font-bold mt-1">Proyek &amp; Eksperimen Pilihan</h2>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-5">
+        <article class="glass-card rounded-3xl p-6 flex flex-col justify-between gap-5 transition duration-300 hover:-translate-y-1">
+          <div class="space-y-3">
+            <span class="inline-block text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-400/30">
+              Web Design
+            </span>
+            <h3 class="font-serif-lux text-xl font-bold">Portofolio Edisi Zamrud</h3>
+            <p class="text-sm text-[#dfd7c3]/75 leading-relaxed">
+              Halaman profil pribadi dengan sentuhan hijau gelap, tipografi serif, dan kartu ID melayang.
+            </p>
+          </div>
+          <span class="text-xs font-semibold text-[#f3d478]">HTML · Tailwind CSS</span>
+        </article>
+
+        <article class="glass-card rounded-3xl p-6 flex flex-col justify-between gap-5 transition duration-300 hover:-translate-y-1">
+          <div class="space-y-3">
+            <span class="inline-block text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-amber-400/15 text-[#f3d478] border border-[#d4af37]/35">
+              Catatan Dapur
+            </span>
+            <h3 class="font-serif-lux text-xl font-bold">Buku Resep Favorit</h3>
+            <p class="text-sm text-[#dfd7c3]/75 leading-relaxed">
+              Konsep katalog resep masakan rumahan lengkap dengan takaran bahan dan langkah praktis.
+            </p>
+          </div>
+          <span class="text-xs font-semibold text-[#f3d478]">UI Concept · Grid</span>
+        </article>
+
+        <article class="glass-card rounded-3xl p-6 flex flex-col justify-between gap-5 transition duration-300 hover:-translate-y-1">
+          <div class="space-y-3">
+            <span class="inline-block text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-teal-400/15 text-teal-200 border border-teal-300/30">
+              Tugas Sekolah
+            </span>
+            <h3 class="font-serif-lux text-xl font-bold">Latihan Front-End RPL</h3>
+            <p class="text-sm text-[#dfd7c3]/75 leading-relaxed">
+              Kumpulan halaman latihan layout responsif, kartu interaktif, dan tombol dinamis.
+            </p>
+          </div>
+          <span class="text-xs font-semibold text-[#f3d478]">HTML · CSS · JS</span>
+        </article>
+      </div>
+    </section>
+
+    <!-- Kontak -->
+    <section id="kontak" class="py-12 pb-20">
+      <div class="glass-card rounded-[32px] p-8 md:p-12 text-center space-y-5">
+        <p class="text-xs uppercase tracking-[0.24em] text-[#f3d478] font-semibold">Terhubung</p>
+        <h2 class="font-serif-lux text-3xl sm:text-4xl font-bold">Punya ide seru atau mau ngobrol?</h2>
+        <p class="text-[#dfd7c3]/80 max-w-lg mx-auto text-sm sm:text-base">
+          Klik tombol di bawah untuk menyalin username GitHub-ku atau kirim sapaan hangat kapan saja.
+        </p>
+        <div class="flex flex-wrap justify-center gap-3 pt-2">
+          <button id="copyBtn" type="button" class="px-6 py-3 rounded-full bg-gradient-to-r from-[#d4af37] to-[#f5d77f] text-[#06110e] font-bold text-sm hover:brightness-110 transition">
+            Salin Username: pambayunaa-dotcom
+          </button>
+        </div>
+        <p id="copyStatus" class="text-xs text-emerald-300 h-4"></p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="border-t border-[#d4af37]/20 py-6 text-center text-xs text-[#dfd7c3]/60">
+    Dibuat dengan penuh gaya oleh Pambayun A. A · 2026
+  </footer>
+
+  <script>
+    const copyBtn = document.getElementById('copyBtn');
+    const copyStatus = document.getElementById('copyStatus');
+    copyBtn.addEventListener('click', () => {
+      navigator.clipboard?.writeText('pambayunaa-dotcom');
+      copyStatus.textContent = 'Username berhasil disalin ke clipboard!';
+      setTimeout(() => {
+        copyStatus.textContent = '';
+      }, 2500);
+    });
+  </script>
+</body>
+</html>
