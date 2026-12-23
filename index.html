@@ -5,6 +5,57 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Pambayun A. A — Portofolio</title>
   <style>
+    .foto-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 16px;
+  border: 1px solid rgba(232, 197, 71, 0.45);
+  aspect-ratio: 4 / 5;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+}
+
+.foto-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.35s ease;
+}
+
+.foto-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(8, 24, 18, 0.88) 0%, rgba(8, 24, 18, 0.1) 55%, transparent 100%);
+  pointer-events: none;
+}
+
+.foto-caption {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 14px;
+  z-index: 2;
+}
+
+.foto-caption span {
+  display: inline-block;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #e8c547;
+  margin-bottom: 4px;
+}
+
+.foto-caption h3 {
+  margin: 0;
+  font-size: 1.05rem;
+  color: #f5f5f0;
+}
+
+.foto-card:hover img {
+  transform: scale(1.06);
+}
     .sosmed-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -608,24 +659,29 @@
       <div class="eyebrow">Galeri Karya</div>
       <h2 class="section-title serif">Proyek &amp; Eksperimen Pilihan</h2>
       <div class="grid-3">
-        <article class="card glass">
-          <span class="pill">Web Design</span>
-          <h3 class="serif">Portofolio Edisi Zamrud</h3>
-          <p>Halaman profil pribadi dengan sentuhan hijau gelap, emas lembut, dan kartu ID melayang.</p>
-          <span class="tech">HTML · CSS</span>
-        </article>
-        <article class="card glass">
-          <span class="pill">Catatan Dapur</span>
-          <h3 class="serif">Buku Resep Favorit</h3>
-          <p>Konsep katalog resep masakan rumahan lengkap dengan takaran bahan dan langkah praktis.</p>
-          <span class="tech">UI Concept · Grid</span>
-        </article>
-        <article class="card glass">
-          <span class="pill">Tugas Sekolah</span>
-          <h3 class="serif">Latihan Front-End RPL</h3>
-          <p>Kumpulan halaman latihan layout responsif, kartu interaktif, dan tombol dinamis.</p>
-          <span class="tech">HTML · CSS · JS</span>
-        </article>
+        <div class="foto-card">
+  <img src="karya1.jpg" alt="Foto 1 Ayun">
+  <div class="foto-caption">
+    <span>Momen 01</span>
+    <h3>Judul Foto Pertama</h3>
+  </div>
+</div>
+
+<div class="foto-card">
+  <img src="karya2.jpg" alt="Foto 2 Ayun">
+  <div class="foto-caption">
+    <span>Momen 02</span>
+    <h3>Judul Foto Kedua</h3>
+  </div>
+</div>
+
+<div class="foto-card">
+  <img src="karya3.jpg" alt="Foto 3 Ayun">
+  <div class="foto-caption">
+    <span>Momen 03</span>
+    <h3>Judul Foto Ketiga</h3>
+  </div>
+</div>
       </div>
     </section>
 
