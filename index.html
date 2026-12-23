@@ -1,287 +1,629 @@
 <!DOCTYPE html>
-<html lang="id" class="scroll-smooth">
+<html lang="id">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Pambayun A. A — Portofolio</title>
-  <script src="https://tailwindcss.com"></script>
-  <link rel="preconnect" href="https://googleapis.com">
-  <link rel="preconnect" href="https://gstatic.com" crossorigin>
-  <link href="https://googleapis.com" rel="stylesheet">
   <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      background-color: #06110e;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background:
+        radial-gradient(circle at 12% 10%, rgba(16, 185, 129, 0.22), transparent 36%),
+        radial-gradient(circle at 88% 28%, rgba(212, 175, 55, 0.18), transparent 38%),
+        radial-gradient(circle at 48% 92%, rgba(20, 184, 166, 0.18), transparent 40%),
+        #06110e;
+      color: #f4efe1;
+      min-height: 100vh;
+      line-height: 1.65;
+      overflow-x: hidden;
     }
-    .font-serif-lux {
-      font-family: 'Playfair Display', serif;
+
+    a {
+      color: inherit;
+      text-decoration: none;
     }
-    .gold-text {
-      background: linear-gradient(135deg, #f9e7b2 0%, #d4af37 45%, #f5d77f 100%);
+
+    .serif {
+      font-family: Georgia, "Times New Roman", serif;
+    }
+
+    .gold {
+      background: linear-gradient(135deg, #fff0c2 0%, #d4af37 48%, #f5d77f 100%);
       -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      color: transparent;
     }
-    .glass-card {
-      background: linear-gradient(160deg, rgba(16, 44, 36, 0.72) 0%, rgba(7, 21, 17, 0.85) 100%);
-      backdrop-filter: blur(14px);
-      border: 1px solid rgba(212, 175, 55, 0.24);
+
+    .glass {
+      background: linear-gradient(160deg, rgba(17, 48, 39, 0.78), rgba(7, 22, 18, 0.88));
+      border: 1px solid rgba(212, 175, 55, 0.28);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.35);
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
     }
-    .glass-card:hover {
-      border-color: rgba(245, 215, 127, 0.55);
-      box-shadow: 0 20px 50px -18px rgba(212, 175, 55, 0.25);
+
+    .glass:hover {
+      border-color: rgba(245, 215, 127, 0.6);
+      box-shadow: 0 22px 50px rgba(212, 175, 55, 0.18);
     }
-    @keyframes floatSlow {
-      0%, 100% { transform: translateY(0px) rotate(1deg); }
+
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Navbar */
+    .nav-wrap {
+      position: sticky;
+      top: 16px;
+      z-index: 50;
+      padding: 0 16px;
+      margin-top: 16px;
+    }
+
+    .navbar {
+      max-width: 1040px;
+      margin: 0 auto;
+      border-radius: 999px;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 24px;
+      font-size: 14px;
+      color: #e7dec6;
+    }
+
+    .nav-links a:hover {
+      color: #f5d77f;
+    }
+
+    .btn-gold {
+      display: inline-block;
+      background: linear-gradient(135deg, #d4af37, #f5d77f);
+      color: #06110e;
+      font-weight: 700;
+      font-size: 13px;
+      padding: 11px 22px;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.2s ease, filter 0.2s ease;
+    }
+
+    .btn-gold:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.08);
+    }
+
+    .btn-ghost {
+      display: inline-block;
+      padding: 11px 22px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #f4efe1;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 64px 0 48px;
+      display: grid;
+      grid-template-columns: 1.3fr 0.9fr;
+      gap: 44px;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.6px;
+      text-transform: uppercase;
+      color: #f5d77f;
+      background: rgba(13, 38, 31, 0.9);
+      border: 1px solid rgba(212, 175, 55, 0.42);
+      margin-bottom: 18px;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #34d399;
+      box-shadow: 0 0 10px #34d399;
+    }
+
+    .hero h1 {
+      font-size: clamp(34px, 5vw, 54px);
+      line-height: 1.14;
+      margin-bottom: 18px;
+      color: #fffdf7;
+    }
+
+    .hero p {
+      font-size: 16px;
+      color: #dcd4bf;
+      max-width: 520px;
+      margin-bottom: 26px;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    /* Kartu ID */
+    @keyframes floatCard {
+      0%, 100% { transform: translateY(0) rotate(1deg); }
       50% { transform: translateY(-8px) rotate(0deg); }
     }
-    .float-card {
-      animation: floatSlow 5.5s ease-in-out infinite;
+
+    .id-card {
+      width: 100%;
+      max-width: 320px;
+      margin: 0 auto;
+      border-radius: 28px;
+      padding: 20px;
+      animation: floatCard 5.5s ease-in-out infinite;
+    }
+
+    .id-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #f5d77f;
+      margin-bottom: 14px;
+    }
+
+    .avatar-box {
+      position: relative;
+      aspect-ratio: 1 / 1;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 2px solid rgba(212, 175, 55, 0.65);
+      background: linear-gradient(145deg, #113b2e, #081a15);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .avatar-circle {
+      width: 86px;
+      height: 86px;
+      border-radius: 50%;
+      border: 2px solid #f5d77f;
+      background: #0d2b22;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 30px;
+      font-weight: 700;
+    }
+
+    .avatar-note {
+      font-size: 12px;
+      color: #d6ceb8;
+    }
+
+    .role-tag {
+      position: absolute;
+      bottom: 12px;
+      right: 12px;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(6, 17, 14, 0.9);
+      color: #f5d77f;
+      border: 1px solid rgba(212, 175, 55, 0.55);
+    }
+
+    .id-name {
+      text-align: center;
+      margin-bottom: 14px;
+    }
+
+    .id-name h2 {
+      font-size: 21px;
+      letter-spacing: 0.6px;
+    }
+
+    .id-name p {
+      font-size: 11px;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      color: #cfc7b2;
+    }
+
+    .mini-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      text-align: center;
+    }
+
+    .mini-box {
+      background: rgba(6, 17, 14, 0.75);
+      border: 1px solid rgba(212, 175, 55, 0.24);
+      border-radius: 14px;
+      padding: 10px 8px;
+    }
+
+    .mini-box strong {
+      display: block;
+      font-size: 13px;
+      color: #f5d77f;
+    }
+
+    .mini-box span {
+      font-size: 11px;
+      color: #cfc7b2;
+    }
+
+    /* Section umum */
+    section {
+      padding: 36px 0;
+    }
+
+    .eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2.2px;
+      text-transform: uppercase;
+      color: #f5d77f;
+      margin-bottom: 8px;
+    }
+
+    .section-title {
+      font-size: 30px;
+      color: #fffdf7;
+      margin-bottom: 22px;
+    }
+
+    .about-card {
+      border-radius: 26px;
+      padding: 34px;
+      display: grid;
+      grid-template-columns: 1.6fr 1fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .about-card p {
+      color: #dcd4bf;
+      font-size: 15px;
+    }
+
+    .stat-box {
+      background: rgba(6, 17, 14, 0.78);
+      border: 1px solid rgba(212, 175, 55, 0.28);
+      border-radius: 18px;
+      padding: 18px 12px;
+      text-align: center;
+    }
+
+    .stat-box strong {
+      display: block;
+      font-size: 28px;
+    }
+
+    .stat-box span {
+      font-size: 12px;
+      color: #cfc7b2;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .card {
+      border-radius: 24px;
+      padding: 24px;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+    }
+
+    .skill-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    .bar {
+      height: 8px;
+      border-radius: 999px;
+      background: #06110e;
+      overflow: hidden;
+      margin-bottom: 12px;
+    }
+
+    .fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #34d399, #f5d77f);
+    }
+
+    .card p {
+      font-size: 13px;
+      color: #d6ceb8;
+    }
+
+    .pill {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(212, 175, 55, 0.16);
+      color: #f5d77f;
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      margin-bottom: 12px;
+    }
+
+    .card h3 {
+      font-size: 20px;
+      margin-bottom: 8px;
+      color: #fffdf7;
+    }
+
+    .tech {
+      display: inline-block;
+      margin-top: 14px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #f5d77f;
+    }
+
+    .contact-card {
+      border-radius: 28px;
+      padding: 44px 28px;
+      text-align: center;
+    }
+
+    .contact-card p {
+      color: #dcd4bf;
+      max-width: 480px;
+      margin: 0 auto 22px;
+      font-size: 15px;
+    }
+
+    #copyStatus {
+      margin-top: 12px;
+      font-size: 13px;
+      color: #6ee7b7;
+      min-height: 20px;
+    }
+
+    footer {
+      border-top: 1px solid rgba(212, 175, 55, 0.2);
+      padding: 24px 16px;
+      text-align: center;
+      font-size: 12px;
+      color: #bfb7a2;
+      margin-top: 28px;
+    }
+
+    @media (max-width: 820px) {
+      .hero,
+      .about-card,
+      .grid-3 {
+        grid-template-columns: 1fr;
+      }
+
+      .nav-links {
+        display: none;
+      }
     }
   </style>
 </head>
-<body class="text-[#f4efe1] min-h-screen overflow-x-hidden relative">
+<body>
 
-  <!-- Cahaya latar mewah -->
-  <div class="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
-    <div class="absolute -top-32 -left-24 w-96 h-96 rounded-full bg-emerald-600/20 blur-[120px]"></div>
-    <div class="absolute top-1/3 -right-28 w-[28rem] h-[28rem] rounded-full bg-amber-400/15 blur-[130px]"></div>
-    <div class="absolute bottom-0 left-1/3 w-96 h-96 rounded-full bg-teal-500/15 blur-[120px]"></div>
+  <div class="nav-wrap">
+    <nav class="navbar glass">
+      <a href="#beranda" class="brand serif gold">Ayun.</a>
+      <div class="nav-links">
+        <a href="#tentang">Tentang</a>
+        <a href="#keahlian">Keahlian</a>
+        <a href="#karya">Karya</a>
+        <a href="#kontak">Kontak</a>
+      </div>
+      <a href="#kontak" class="btn-gold">Sapa Aku</a>
+    </nav>
   </div>
 
-  <!-- Navbar mengambang -->
-  <header class="sticky top-4 z-40 px-4">
-    <nav class="max-w-5xl mx-auto glass-card rounded-full px-6 py-3 flex items-center justify-between shadow-2xl">
-      <a href="#beranda" class="font-serif-lux text-lg font-bold tracking-wide gold-text">
-        Ayun.
-      </a>
-      <div class="hidden sm:flex items-center gap-6 text-sm text-[#e7dec6]/85">
-        <a href="#tentang" class="hover:text-[#f5d77f] transition">Tentang</a>
-        <a href="#keahlian" class="hover:text-[#f5d77f] transition">Keahlian</a>
-        <a href="#karya" class="hover:text-[#f5d77f] transition">Karya</a>
-        <a href="#kontak" class="hover:text-[#f5d77f] transition">Kontak</a>
-      </div>
-      <a href="#kontak" class="text-xs font-bold uppercase tracking-wider px-4 py-2 rounded-full bg-gradient-to-r from-[#d4af37] to-[#f3d478] text-[#071511] hover:brightness-110 transition">
-        Sapa Aku
-      </a>
-    </nav>
-  </header>
-
-  <main class="max-w-5xl mx-auto px-6">
-
-    <!-- Hero Section -->
-    <section id="beranda" class="py-16 md:py-24 grid md:grid-cols-12 gap-12 items-center">
-      <div class="md:col-span-7 space-y-6">
-        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-[#d4af37]/40 bg-[#0d261f]/80 text-xs font-semibold tracking-widest uppercase text-[#f3d478]">
-          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+  <main class="container">
+    <section id="beranda" class="hero">
+      <div>
+        <div class="badge">
+          <span class="dot"></span>
           SMKN 1 Surabaya · RPL
         </div>
-
-        <h1 class="font-serif-lux text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight">
-          Merancang Web yang <span class="italic gold-text">Elegan</span> &amp; Penuh Cerita.
+        <h1 class="serif">
+          Merancang Web yang <span class="gold"><em>Elegan</em></span> &amp; Penuh Cerita.
         </h1>
-
-        <p class="text-[#dfd7c3]/80 text-base sm:text-lg leading-relaxed max-w-xl">
-          Halo, aku <strong class="text-white">Pambayun A. A (Ayun)</strong>. Siswi Rekayasa Perangkat Lunak yang jatuh cinta pada kode rapi, desain berkarakter, dan serunya bereksperimen di dapur.
+        <p>
+          Halo, aku <strong>Pambayun A. A (Ayun)</strong>. Siswi Rekayasa Perangkat Lunak yang suka kode rapi, desain berkarakter, dan serunya bereksperimen di dapur.
         </p>
-
-        <div class="flex flex-wrap gap-3 pt-2">
-          <a href="#karya" class="px-6 py-3 rounded-full bg-gradient-to-r from-[#d4af37] via-[#e9c865] to-[#f5d77f] text-[#06110e] font-bold text-sm shadow-lg shadow-amber-500/20 hover:scale-[1.02] transition">
-            Jelajahi Karya
-          </a>
-          <a href="#tentang" class="px-6 py-3 rounded-full glass-card text-sm font-semibold text-[#f4efe1] hover:text-[#f5d77f] transition">
-            Kenal Lebih Dekat
-          </a>
+        <div class="actions">
+          <a href="#karya" class="btn-gold">Jelajahi Karya</a>
+          <a href="#tentang" class="btn-ghost glass">Kenal Lebih Dekat</a>
         </div>
       </div>
 
-      <!-- Kartu Profil ID Mewah -->
-      <div class="md:col-span-5 flex justify-center">
-        <div class="float-card w-full max-w-[310px] glass-card rounded-[30px] p-5 shadow-2xl space-y-4">
-          <div class="flex items-center justify-between text-[11px] uppercase tracking-[0.2em] text-[#f3d478]/85">
-            <span>Member Pass</span>
-            <span>2026</span>
+      <div class="id-card glass">
+        <div class="id-top">
+          <span>Member Pass</span>
+          <span>2026</span>
+        </div>
+        <div class="avatar-box">
+          <div class="avatar-circle serif gold">PA</div>
+          <span class="avatar-note">Siap dipasang foto profil</span>
+          <span class="role-tag">RPL</span>
+        </div>
+        <div class="id-name">
+          <h2 class="serif gold">PAMBAYUN A. A</h2>
+          <p>SMKN 1 Surabaya</p>
+        </div>
+        <div class="mini-grid">
+          <div class="mini-box">
+            <strong>Ngoding</strong>
+            <span>Web &amp; UI</span>
           </div>
-
-          <div class="relative aspect-square rounded-2xl overflow-hidden border-2 border-[#d4af37]/60 bg-gradient-to-br from-emerald-900 via-[#0d2820] to-[#06110e] flex items-center justify-center">
-            <!-- Kalau nanti kamu unggah foto ayun.jpeg ke repo ini, ganti baris di bawah menjadi <img src="./ayun.jpeg" alt="Ayun" class="w-full h-full object-cover"> -->
-            <div class="text-center space-y-2 p-6">
-              <div class="w-20 h-20 mx-auto rounded-full border-2 border-[#f3d478] bg-[#12382c] flex items-center justify-center font-serif-lux text-3xl font-bold gold-text shadow-inner">
-                PA
-              </div>
-              <p class="text-xs text-[#dfd7c3]/75">Siap dipasang foto profil</p>
-            </div>
-            <span class="absolute bottom-3 right-3 px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-[#06110e]/85 text-[#f3d478] border border-[#d4af37]/50">
-              RPL
-            </span>
-          </div>
-
-          <div class="text-center space-y-1 pt-1">
-            <h2 class="font-serif-lux text-xl font-bold tracking-wide gold-text">PAMBAYUN A. A</h2>
-            <p class="text-xs tracking-widest uppercase text-[#dfd7c3]/70">SMKN 1 Surabaya</p>
-          </div>
-
-          <div class="grid grid-cols-2 gap-2 pt-1 text-center text-xs">
-            <div class="rounded-xl bg-[#071612]/80 border border-[#d4af37]/20 py-2">
-              <p class="font-bold text-[#f3d478]">Ngoding</p>
-              <p class="text-[11px] text-[#dfd7c3]/65">Web &amp; UI</p>
-            </div>
-            <div class="rounded-xl bg-[#071612]/80 border border-[#d4af37]/20 py-2">
-              <p class="font-bold text-[#f3d478]">Memasak</p>
-              <p class="text-[11px] text-[#dfd7c3]/65">Eksplor Resep</p>
-            </div>
+          <div class="mini-box">
+            <strong>Memasak</strong>
+            <span>Eksplor Resep</span>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Tentang -->
-    <section id="tentang" class="py-12">
-      <div class="glass-card rounded-3xl p-8 md:p-10 grid md:grid-cols-3 gap-8 items-center">
-        <div class="md:col-span-2 space-y-3">
-          <p class="text-xs uppercase tracking-[0.22em] text-[#f3d478] font-semibold">Tentang Aku</p>
-          <h2 class="font-serif-lux text-3xl font-bold">Perpaduan logika kode &amp; rasa seni</h2>
-          <p class="text-[#dfd7c3]/80 leading-relaxed">
-            Bagiku, membangun website itu mirip memasak menu spesial: butuh struktur bahan yang tepat, komposisi warna yang pas, dan sentuhan akhir yang bikin orang betah berlama-lama.
+    <section id="tentang">
+      <div class="about-card glass">
+        <div>
+          <div class="eyebrow">Tentang Aku</div>
+          <h2 class="section-title serif">Perpaduan logika kode &amp; rasa seni</h2>
+          <p>
+            Bagiku, membangun website mirip memasak menu spesial: butuh struktur bahan yang tepat, komposisi warna yang pas, dan sentuhan akhir yang bikin orang betah berlama-lama.
           </p>
         </div>
-        <div class="grid grid-cols-2 gap-3 text-center">
-          <div class="rounded-2xl bg-[#071612]/85 border border-[#d4af37]/25 p-4">
-            <p class="font-serif-lux text-3xl font-bold gold-text">RPL</p>
-            <p class="text-xs text-[#dfd7c3]/70 mt-1">Jurusan Utama</p>
+        <div class="mini-grid">
+          <div class="stat-box">
+            <strong class="serif gold">RPL</strong>
+            <span>Jurusan Utama</span>
           </div>
-          <div class="rounded-2xl bg-[#071612]/85 border border-[#d4af37]/25 p-4">
-            <p class="font-serif-lux text-3xl font-bold gold-text">100%</p>
-            <p class="text-xs text-[#dfd7c3]/70 mt-1">Semangat Belajar</p>
+          <div class="stat-box">
+            <strong class="serif gold">100%</strong>
+            <span>Semangat Belajar</span>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Keahlian -->
-    <section id="keahlian" class="py-12 space-y-6">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
-        <div>
-          <p class="text-xs uppercase tracking-[0.22em] text-[#f3d478] font-semibold">Keahlian</p>
-          <h2 class="font-serif-lux text-3xl font-bold mt-1">Hal yang Sedang Kutekuni</h2>
-        </div>
-      </div>
-
-      <div class="grid sm:grid-cols-3 gap-5">
-        <div class="glass-card rounded-3xl p-6 space-y-4 transition duration-300 hover:-translate-y-1">
-          <div class="flex justify-between text-sm font-semibold">
+    <section id="keahlian">
+      <div class="eyebrow">Keahlian</div>
+      <h2 class="section-title serif">Hal yang Sedang Kutekuni</h2>
+      <div class="grid-3">
+        <div class="card glass">
+          <div class="skill-head">
             <span>HTML &amp; Struktur Web</span>
-            <span class="text-[#f3d478]">85%</span>
+            <span class="gold">85%</span>
           </div>
-          <div class="h-2 rounded-full bg-[#06110e] overflow-hidden">
-            <div class="h-full w-[85%] rounded-full bg-gradient-to-r from-emerald-400 to-[#f3d478]"></div>
-          </div>
-          <p class="text-xs text-[#dfd7c3]/70 leading-relaxed">Menyusun kerangka halaman rapi, responsif, dan mudah dikembangkan.</p>
+          <div class="bar"><div class="fill" style="width: 85%;"></div></div>
+          <p>Menyusun kerangka halaman rapi, responsif, dan mudah dikembangkan.</p>
         </div>
-
-        <div class="glass-card rounded-3xl p-6 space-y-4 transition duration-300 hover:-translate-y-1">
-          <div class="flex justify-between text-sm font-semibold">
-            <span>CSS &amp; Tailwind UI</span>
-            <span class="text-[#f3d478]">80%</span>
+        <div class="card glass">
+          <div class="skill-head">
+            <span>CSS &amp; Tampilan UI</span>
+            <span class="gold">80%</span>
           </div>
-          <div class="h-2 rounded-full bg-[#06110e] overflow-hidden">
-            <div class="h-full w-[80%] rounded-full bg-gradient-to-r from-emerald-400 to-[#f3d478]"></div>
-          </div>
-          <p class="text-xs text-[#dfd7c3]/70 leading-relaxed">Meracik palet warna, efek kaca, gradasi, dan animasi hover halus.</p>
+          <div class="bar"><div class="fill" style="width: 80%;"></div></div>
+          <p>Meracik palet warna, efek kaca, gradasi, dan animasi hover halus.</p>
         </div>
-
-        <div class="glass-card rounded-3xl p-6 space-y-4 transition duration-300 hover:-translate-y-1">
-          <div class="flex justify-between text-sm font-semibold">
+        <div class="card glass">
+          <div class="skill-head">
             <span>JavaScript Dasar</span>
-            <span class="text-[#f3d478]">70%</span>
+            <span class="gold">70%</span>
           </div>
-          <div class="h-2 rounded-full bg-[#06110e] overflow-hidden">
-            <div class="h-full w-[70%] rounded-full bg-gradient-to-r from-emerald-400 to-[#f3d478]"></div>
-          </div>
-          <p class="text-xs text-[#dfd7c3]/70 leading-relaxed">Menambahkan interaksi tombol, pesan dinamis, dan pengalaman seru.</p>
+          <div class="bar"><div class="fill" style="width: 70%;"></div></div>
+          <p>Menambahkan interaksi tombol, pesan dinamis, dan pengalaman seru.</p>
         </div>
       </div>
     </section>
 
-    <!-- Karya Pilihan -->
-    <section id="karya" class="py-12 space-y-6">
-      <div>
-        <p class="text-xs uppercase tracking-[0.22em] text-[#f3d478] font-semibold">Galeri Karya</p>
-        <h2 class="font-serif-lux text-3xl font-bold mt-1">Proyek &amp; Eksperimen Pilihan</h2>
-      </div>
-
-      <div class="grid md:grid-cols-3 gap-5">
-        <article class="glass-card rounded-3xl p-6 flex flex-col justify-between gap-5 transition duration-300 hover:-translate-y-1">
-          <div class="space-y-3">
-            <span class="inline-block text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-400/30">
-              Web Design
-            </span>
-            <h3 class="font-serif-lux text-xl font-bold">Portofolio Edisi Zamrud</h3>
-            <p class="text-sm text-[#dfd7c3]/75 leading-relaxed">
-              Halaman profil pribadi dengan sentuhan hijau gelap, tipografi serif, dan kartu ID melayang.
-            </p>
-          </div>
-          <span class="text-xs font-semibold text-[#f3d478]">HTML · Tailwind CSS</span>
+    <section id="karya">
+      <div class="eyebrow">Galeri Karya</div>
+      <h2 class="section-title serif">Proyek &amp; Eksperimen Pilihan</h2>
+      <div class="grid-3">
+        <article class="card glass">
+          <span class="pill">Web Design</span>
+          <h3 class="serif">Portofolio Edisi Zamrud</h3>
+          <p>Halaman profil pribadi dengan sentuhan hijau gelap, emas lembut, dan kartu ID melayang.</p>
+          <span class="tech">HTML · CSS</span>
         </article>
-
-        <article class="glass-card rounded-3xl p-6 flex flex-col justify-between gap-5 transition duration-300 hover:-translate-y-1">
-          <div class="space-y-3">
-            <span class="inline-block text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-amber-400/15 text-[#f3d478] border border-[#d4af37]/35">
-              Catatan Dapur
-            </span>
-            <h3 class="font-serif-lux text-xl font-bold">Buku Resep Favorit</h3>
-            <p class="text-sm text-[#dfd7c3]/75 leading-relaxed">
-              Konsep katalog resep masakan rumahan lengkap dengan takaran bahan dan langkah praktis.
-            </p>
-          </div>
-          <span class="text-xs font-semibold text-[#f3d478]">UI Concept · Grid</span>
+        <article class="card glass">
+          <span class="pill">Catatan Dapur</span>
+          <h3 class="serif">Buku Resep Favorit</h3>
+          <p>Konsep katalog resep masakan rumahan lengkap dengan takaran bahan dan langkah praktis.</p>
+          <span class="tech">UI Concept · Grid</span>
         </article>
-
-        <article class="glass-card rounded-3xl p-6 flex flex-col justify-between gap-5 transition duration-300 hover:-translate-y-1">
-          <div class="space-y-3">
-            <span class="inline-block text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-teal-400/15 text-teal-200 border border-teal-300/30">
-              Tugas Sekolah
-            </span>
-            <h3 class="font-serif-lux text-xl font-bold">Latihan Front-End RPL</h3>
-            <p class="text-sm text-[#dfd7c3]/75 leading-relaxed">
-              Kumpulan halaman latihan layout responsif, kartu interaktif, dan tombol dinamis.
-            </p>
-          </div>
-          <span class="text-xs font-semibold text-[#f3d478]">HTML · CSS · JS</span>
+        <article class="card glass">
+          <span class="pill">Tugas Sekolah</span>
+          <h3 class="serif">Latihan Front-End RPL</h3>
+          <p>Kumpulan halaman latihan layout responsif, kartu interaktif, dan tombol dinamis.</p>
+          <span class="tech">HTML · CSS · JS</span>
         </article>
       </div>
     </section>
 
-    <!-- Kontak -->
-    <section id="kontak" class="py-12 pb-20">
-      <div class="glass-card rounded-[32px] p-8 md:p-12 text-center space-y-5">
-        <p class="text-xs uppercase tracking-[0.24em] text-[#f3d478] font-semibold">Terhubung</p>
-        <h2 class="font-serif-lux text-3xl sm:text-4xl font-bold">Punya ide seru atau mau ngobrol?</h2>
-        <p class="text-[#dfd7c3]/80 max-w-lg mx-auto text-sm sm:text-base">
-          Klik tombol di bawah untuk menyalin username GitHub-ku atau kirim sapaan hangat kapan saja.
-        </p>
-        <div class="flex flex-wrap justify-center gap-3 pt-2">
-          <button id="copyBtn" type="button" class="px-6 py-3 rounded-full bg-gradient-to-r from-[#d4af37] to-[#f5d77f] text-[#06110e] font-bold text-sm hover:brightness-110 transition">
-            Salin Username: pambayunaa-dotcom
-          </button>
-        </div>
-        <p id="copyStatus" class="text-xs text-emerald-300 h-4"></p>
+    <section id="kontak">
+      <div class="contact-card glass">
+        <div class="eyebrow">Terhubung</div>
+        <h2 class="section-title serif">Punya ide seru atau mau ngobrol?</h2>
+        <p>Klik tombol di bawah untuk menyalin username GitHub-ku kapan saja.</p>
+        <button id="copyBtn" type="button" class="btn-gold">
+          Salin Username: pambayunaa-dotcom
+        </button>
+        <div id="copyStatus"></div>
       </div>
     </section>
-
   </main>
 
-  <footer class="border-t border-[#d4af37]/20 py-6 text-center text-xs text-[#dfd7c3]/60">
+  <footer>
     Dibuat dengan penuh gaya oleh Pambayun A. A · 2026
   </footer>
 
   <script>
-    const copyBtn = document.getElementById('copyBtn');
-    const copyStatus = document.getElementById('copyStatus');
-    copyBtn.addEventListener('click', () => {
-      navigator.clipboard?.writeText('pambayunaa-dotcom');
-      copyStatus.textContent = 'Username berhasil disalin ke clipboard!';
+    const copyBtn = document.getElementById("copyBtn");
+    const copyStatus = document.getElementById("copyStatus");
+    copyBtn.addEventListener("click", () => {
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText("pambayunaa-dotcom");
+      }
+      copyStatus.textContent = "Username berhasil disalin!";
       setTimeout(() => {
-        copyStatus.textContent = '';
+        copyStatus.textContent = "";
       }, 2500);
     });
   </script>
