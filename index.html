@@ -726,21 +726,33 @@
         copyStatus.textContent = "";
       }, 2500);
     });
-    const likeBtn = document.getElementById("likeBtn");
+   const likeBtn = document.getElementById("likeBtn");
 let totalLikes = Number(localStorage.getItem("web_like_count")) || 0;
 
-function renderLike() {
+function saveAndRender() {
+  if (totalLikes < 0) totalLikes = 0;
+  localStorage.setItem("web_like_count", String(totalLikes));
   likeBtn.setAttribute("aria-pressed", String(totalLikes > 0));
   likeBtn.innerHTML = `${totalLikes > 0 ? "♥ Disukai" : "♡ Suka"} (<span id="likeCount">${totalLikes}</span>)`;
 }
 
+const minusBtn = document.createElement("button");
+minusBtn.type = "button";
+minusBtn.className = "btn-gold";
+minusBtn.textContent = "−1";
+minusBtn.style.marginLeft = "8px";
+minusBtn.addEventListener("click", () => {
+  totalLikes -= 1;
+  saveAndRender();
+});
+likeBtn.insertAdjacentElement("afterend", minusBtn);
+
 likeBtn.addEventListener("click", () => {
   totalLikes += 1;
-  localStorage.setItem("web_like_count", String(totalLikes));
-  renderLike();
+  saveAndRender();
 });
 
-renderLike();
+saveAndRender();
   </script>
 </body>
 </html>
