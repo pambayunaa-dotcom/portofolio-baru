@@ -626,60 +626,60 @@
 
     <section id="keahlian">
       <div class="eyebrow">Keahlian</div>
-      <h2 class="section-title serif">Hal yang Sedang Kutekuni</h2>
+      <h2 class="section-title serif">bakat dan keahlian</h2>
       <div class="grid-3">
         <div class="card glass">
           <div class="skill-head">
-            <span>HTML &amp; Struktur Web</span>
+            <span>runing &amp; wushu</span>
             <span class="gold">85%</span>
           </div>
           <div class="bar"><div class="fill" style="width: 85%;"></div></div>
-          <p>Menyusun kerangka halaman rapi, responsif, dan mudah dikembangkan.</p>
+          <p>memperkuat fisik dan mental,mengasah keterampilan bela diri.</p>
         </div>
         <div class="card glass">
           <div class="skill-head">
-            <span>CSS &amp; Tampilan UI</span>
-            <span class="gold">80%</span>
+            <span>memasak</span>
+            <span class="gold">90%</span>
           </div>
-          <div class="bar"><div class="fill" style="width: 80%;"></div></div>
-          <p>Meracik palet warna, efek kaca, gradasi, dan animasi hover halus.</p>
+          <div class="bar"><div class="fill" style="width: 90%;"></div></div>
+          <p>melatih kreativitas rasa,menejemen waktu,literasi gizi.</p>
         </div>
         <div class="card glass">
           <div class="skill-head">
-            <span>JavaScript Dasar</span>
-            <span class="gold">70%</span>
+            <span>ngoding</span>
+            <span class="gold">30%</span>
           </div>
-          <div class="bar"><div class="fill" style="width: 70%;"></div></div>
-          <p>Menambahkan interaksi tombol, pesan dinamis, dan pengalaman seru.</p>
+          <div class="bar"><div class="fill" style="width: 30%;"></div></div>
+          <p>melatih cara memecah masalah besar, ketelitian sebab akibat.</p>
         </div>
       </div>
     </section>
 
     <section id="karya">
       <div class="eyebrow">Galeri Karya</div>
-      <h2 class="section-title serif">Proyek &amp; Eksperimen Pilihan</h2>
+      <h2 class="section-title serif">Bakat &amp;keahlian ayun</h2>
       <div class="grid-3">
         <div class="foto-card">
   <img src="penghargaan1.jpeg" alt="Foto 1 Ayun">
   <div class="foto-caption">
-    <span>tanding wushu</span>
-    <h3>Judul Foto Pertama</h3>
+    <span>terbaik ke 1 di cabor olahraga</span>
+    <h3>sertifikat penghargaan</h3>
   </div>
 </div>
 
 <div class="foto-card">
   <img src="penghargaan2.jpeg" alt="Foto 2 Ayun">
   <div class="foto-caption">
-    <span>penghargaan sekolah</span>
-    <h3>Judul Foto Kedua</h3>
+    <span>juara wushu</span>
+    <h3>tanding wushu</h3>
   </div>
 </div>
 
 <div class="foto-card">
   <img src="penghargaan3.jpeg" alt="Foto 3 Ayun">
   <div class="foto-caption">
-    <span>event lari</span>
-    <h3>Judul Foto Ketiga</h3>
+    <span>juara lari</span>
+    <h3>event running</h3>
   </div>
 </div>
       </div>
@@ -693,6 +693,9 @@
         <button id="copyBtn" type="button" class="btn-gold">
           Salin Username: pambayunaa-dotcom
         </button>
+        <button id="likeBtn" type="button" class="btn-gold" aria-pressed="false">
+  ♡ Suka (<span id="likeCount">0</span>)
+</button>
         <div id="copyStatus"></div>
       </div>
     </section>
@@ -714,6 +717,27 @@
         copyStatus.textContent = "";
       }, 2500);
     });
+    const likeBtn = document.getElementById("likeBtn");
+
+let liked = localStorage.getItem("web_liked") === "true";
+let totalLikes = Number(localStorage.getItem("web_like_count")) || 0;
+
+function renderLike() {
+  likeBtn.setAttribute("aria-pressed", String(liked));
+  likeBtn.innerHTML = `${liked ? "♥ Disukai" : "♡ Suka"} (<span id="likeCount">${totalLikes}</span>)`;
+}
+
+likeBtn.addEventListener("click", () => {
+  liked = !liked;
+  totalLikes += liked ? 1 : -1;
+  if (totalLikes < 0) totalLikes = 0;
+
+  localStorage.setItem("web_liked", String(liked));
+  localStorage.setItem("web_like_count", String(totalLikes));
+  renderLike();
+});
+
+renderLike();
   </script>
 </body>
 </html>
