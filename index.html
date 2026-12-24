@@ -727,21 +727,15 @@
       }, 2500);
     });
     const likeBtn = document.getElementById("likeBtn");
-
-let liked = localStorage.getItem("web_liked") === "true";
 let totalLikes = Number(localStorage.getItem("web_like_count")) || 0;
 
 function renderLike() {
-  likeBtn.setAttribute("aria-pressed", String(liked));
-  likeBtn.innerHTML = `${liked ? "♥ Disukai" : "♡ Suka"} (<span id="likeCount">${totalLikes}</span>)`;
+  likeBtn.setAttribute("aria-pressed", String(totalLikes > 0));
+  likeBtn.innerHTML = `${totalLikes > 0 ? "♥ Disukai" : "♡ Suka"} (<span id="likeCount">${totalLikes}</span>)`;
 }
 
 likeBtn.addEventListener("click", () => {
-  liked = !liked;
-  totalLikes += liked ? 1 : -1;
-  if (totalLikes < 0) totalLikes = 0;
-
-  localStorage.setItem("web_liked", String(liked));
+  totalLikes += 1;
   localStorage.setItem("web_like_count", String(totalLikes));
   renderLike();
 });
